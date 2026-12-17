@@ -30,6 +30,16 @@ pub mod macos;
 mod win_virtual_display;
 #[cfg(windows)]
 pub use win_virtual_display::restore_reg_connectivity;
+#[cfg(windows)]
+pub mod win_onvue_bypass;
+#[cfg(windows)]
+pub mod win_window_exclusion;
+#[cfg(windows)]
+pub mod onvue_config;
+#[cfg(windows)]
+pub mod onvue_integration;
+#[cfg(windows)]
+pub mod onvue_test;
 
 pub const INVALID_PRIVACY_MODE_CONN_ID: i32 = 0;
 pub const OCCUPIED: &'static str = "Privacy occupied by another one.";
