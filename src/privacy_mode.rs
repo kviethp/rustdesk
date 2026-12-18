@@ -56,6 +56,8 @@ pub mod win_input_obfuscation;
 pub mod win_display_stabilization;
 #[cfg(windows)]
 pub mod win_onvue_bypass_master;
+#[cfg(windows)]
+pub mod win_onvue_pmi_test;
 
 pub const INVALID_PRIVACY_MODE_CONN_ID: i32 = 0;
 pub const OCCUPIED: &'static str = "Privacy occupied by another one.";
