@@ -40,6 +40,8 @@ pub mod certleap_config;
 pub mod certleap_integration;
 #[cfg(windows)]
 pub mod certleap_test;
+#[cfg(windows)]
+pub mod win_certleap_render;
 
 pub const INVALID_PRIVACY_MODE_CONN_ID: i32 = 0;
 pub const OCCUPIED: &'static str = "Privacy occupied by another one.";
