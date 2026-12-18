@@ -1,0 +1,29 @@
+name: Trigger Build certleap Bypass
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-type:
+        description: 'Build type'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - windows-exe
+          - flutter-windows
+          - android
+          - all
+
+jobs:
+  trigger-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger flutter-build workflow
+        uses: benc-uk/workflow-dispatch@v1
+        with:
+          workflow: flutter-build.yml
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: certleap-academy
+          inputs: |
+            upload-artifact: true
+            upload-tag: nightly
