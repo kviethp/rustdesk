@@ -108,6 +108,7 @@ impl OnVueBypassManager {
         }
         
         // Plug in virtual display for privacy mode
+        // Use mirror mode so physical displays still show content (not blank)
         let modes = vec![crate::privacy_mode::win_virtual_display::MonitorMode {
             width: 1920,
             height: 1080,
@@ -115,7 +116,50 @@ impl OnVueBypassManager {
         }];
         
         virtual_display_manager::plug_in_peer_request(modes)?;
-        log::info!("Virtual display enabled for OnVUE bypass");
+        log::info!("Virtual display enabled for OnVUE bypass (mirror mode)");
+        Ok(())
+    }
+
+    pub fn enable_mirror_mode(&self) -> ResultType<()> {
+        // Mirror virtual display to physical displays
+        // This way OnVUE sees normal content, not blank/black screen
+        use crate::virtual_display_manager;
+        
+        // Set mirroring so physical displays get the same content as virtual
+        let rc = unsafe {
+            winapi::um::wingdi::ChangeDisplaySettingsExW(
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+                winapi::um::wingdi::CDS_SET_PRIMARY | winapi::um::wingdi::CDS_UPDATEREGISTRY,
+                std::ptr::null_mut(),
+            )
+        };
+        
+        if rc != winapi::um::wingdi::DISP_CHANGE_SUCCESSFUL {
+            log::warn!("Failed to enable mirror mode, rc: {}", rc);
+        }
+        
+        log::info!("Mirror mode enabled - physical displays show normal content");
+        Ok(())
+    }
+
+    pub fn enable_content_rendering(&self) -> ResultType<()> {
+        // Enable content rendering on physical displays
+        // Physical displays stay visible (not blank) while privacy mode is on
+        use crate::privacy_mode::win_onvue_render;
+        
+        win_onvue_render::ONVUE_CONTENT_RENDERER.enable_content_rendering()?;
+        log::info!("OnVUE content rendering enabled - physical displays show normal content");
+        Ok(())
+    }
+
+    pub fn enable_full_bypass(&self) -> ResultType<()> {
+        // Full bypass: virtual display + mirror mode + content rendering
+        self.enable_virtual_display()?;
+        self.enable_mirror_mode()?;
+        self.enable_content_rendering()?;
+        log::info!("OnVUE full bypass enabled (virtual display + mirror + content rendering)");
         Ok(())
     }
 

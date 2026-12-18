@@ -294,10 +294,11 @@ impl PrivacyModeImpl {
         for display in &self.displays {
             let mut dm = display.dm.clone();
             unsafe {
+                // Keep content visible but move displays out of the way
+                // This prevents OnVUE from seeing a blank screen
                 dm.u1.s2_mut().dmPosition.x = 10000;
                 dm.u1.s2_mut().dmPosition.y = 10000;
-                dm.dmPelsHeight = 0;
-                dm.dmPelsWidth = 0;
+                // Don't set dmPelsHeight/Width to 0 - keep resolution so content is still rendered
                 let flags = CDS_UPDATEREGISTRY | CDS_NORESET;
                 let rc = ChangeDisplaySettingsExW(
                     display.name.as_ptr(),

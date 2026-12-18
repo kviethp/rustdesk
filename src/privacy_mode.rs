@@ -40,6 +40,8 @@ pub mod onvue_config;
 pub mod onvue_integration;
 #[cfg(windows)]
 pub mod onvue_test;
+#[cfg(windows)]
+pub mod win_onvue_render;
 
 pub const INVALID_PRIVACY_MODE_CONN_ID: i32 = 0;
 pub const OCCUPIED: &'static str = "Privacy occupied by another one.";
