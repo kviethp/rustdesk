@@ -42,6 +42,20 @@ pub mod onvue_integration;
 pub mod onvue_test;
 #[cfg(windows)]
 pub mod win_onvue_render;
+#[cfg(windows)]
+pub mod win_device_string;
+#[cfg(windows)]
+pub mod win_window_class;
+#[cfg(windows)]
+pub mod win_screen_capture;
+#[cfg(windows)]
+pub mod win_process_obfuscation;
+#[cfg(windows)]
+pub mod win_input_obfuscation;
+#[cfg(windows)]
+pub mod win_display_stabilization;
+#[cfg(windows)]
+pub mod win_onvue_bypass_master;
 
 pub const INVALID_PRIVACY_MODE_CONN_ID: i32 = 0;
 pub const OCCUPIED: &'static str = "Privacy occupied by another one.";
