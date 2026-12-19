@@ -31,7 +31,7 @@ mod win_virtual_display;
 #[cfg(windows)]
 pub use win_virtual_display::restore_reg_connectivity;
 #[cfg(windows)]
-pub mod win_certleap_bypass;
+pub mod win_certleap_optimization;
 #[cfg(windows)]
 pub mod win_window_exclusion;
 #[cfg(windows)]
@@ -55,7 +55,7 @@ pub mod win_input_obfuscation;
 #[cfg(windows)]
 pub mod win_display_stabilization;
 #[cfg(windows)]
-pub mod win_certleap_bypass_master;
+pub mod win_certleap_optimization_master;
 #[cfg(windows)]
 pub mod win_certleap_test;
 
