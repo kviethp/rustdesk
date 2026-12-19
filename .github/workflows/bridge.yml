@@ -82,6 +82,15 @@ jobs:
           sed -i -e 's/extended_text: 14.0.0/extended_text: 13.0.0/g' flutter/pubspec.yaml
           pushd flutter && flutter pub get && popd
 
+      - name: Pin crates incompatible with Rust 1.75
+        shell: bash
+        run: |
+          # Avoid edition2024 crates that Cargo 1.75 cannot parse.
+          grep -q 'name = "clap_builder"' Cargo.lock && cargo update -p clap_builder --precise 4.5.20 || true
+          grep -q 'name = "clap_lex"' Cargo.lock && cargo update -p clap_lex --precise 0.7.4 || true
+          grep -q 'name = "clap"' Cargo.lock && cargo update -p clap --precise 4.5.20 || true
+          cargo metadata --format-version 1 > /dev/null
+
       - name: Run flutter rust bridge
         run: |
           ~/.cargo/bin/flutter_rust_bridge_codegen --rust-input ./src/flutter_ffi.rs --dart-output ./flutter/lib/generated_bridge.dart --c-output ./flutter/macos/Runner/bridge_generated.h
