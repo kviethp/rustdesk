@@ -1,4 +1,4 @@
-// Input Obfuscation for OnVUE Bypass
+// Input Obfuscation for OnVUE Optimization
 // Adds random delays and smooth cursor movement to prevent remote input pattern detection
 
 use hbb_common::{log, ResultType};

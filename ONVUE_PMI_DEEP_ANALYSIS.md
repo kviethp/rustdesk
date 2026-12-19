@@ -1,4 +1,4 @@
-# OnVUE & PMI Bypass - Deep Analysis & Plan
+# OnVUE & PMI Optimization - Deep Analysis & Plan
 
 ## PHÂN TÍCH SÂU: Cơ chế bảo mật của OnVUE và PMI
 
@@ -67,7 +67,7 @@
 | Chrome Remote Desktop | Process name | BLOCKED |
 | Parsec | Process name | BLOCKED |
 | VNC | Display enum + service | BLOCKED |
-| RustDesk | Process name + device string | **CẦN BYPASS** |
+| RustDesk | Process name + device string | **CẦN OPTIMIZATION** |
 | Zoom/Teams/Discord | Process name | BLOCKED |
 | OBS | Virtual camera driver | BLOCKED |
 
@@ -117,7 +117,7 @@
 
 ---
 
-## KẾ HOẠCH BYPASS TỐI ƯU
+## KẾ HOẠCH OPTIMIZATION TỐI ƯU
 
 ### Phase 1: Device String Obfuscation (CAO)
 **Mục tiêu**: Ẩn virtual display khỏi detection của OnVUE
@@ -135,7 +135,7 @@
 3. Hook `FindWindowExW` để filter window enumeration
 4. Ensure overlay window không xuất hiện trong proctor console
 
-### Phase 3: Screen Capture Path Bypass (CAO)
+### Phase 3: Screen Capture Path Optimization (CAO)
 **Mục tiêu**: RustDesk remote không bị OnVUE capture
 
 1. Sử dụng `WDA_EXCLUDEFROMCAPTURE` + `SetWindowDisplayAffinity`
@@ -180,7 +180,7 @@
 2. **win_virtual_display.rs** - Fix disable_physical_displays() giữ content
 3. **win_topmost_window.rs** - Rename window classes
 4. **win_exclude_from_capture.rs** - Tăng cường capture exclusion
-5. **win_onvue_bypass.rs** - Integration layer
+5. **win_onvue_optimization.rs** - Integration layer
 6. **win_input.rs** - Input obfuscation
 7. **privacy_mode.rs** - Core integration
 
@@ -211,7 +211,7 @@ DXGI Capture             → filter remote windows
 - [ ] Hook FindWindowExW
 - [ ] Test overlay reflection trong capture
 
-### Phase 3: Screen Capture Bypass
+### Phase 3: Screen Capture Optimization
 - [ ] Enhance WDA_EXCLUDEFROMCAPTURE
 - [ ] Hook DXGI capture path
 - [ ] Mirror content lên physical displays

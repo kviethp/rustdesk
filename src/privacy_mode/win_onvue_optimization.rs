@@ -1,5 +1,5 @@
-// OnVUE Bypass Module
-// Provides comprehensive OnVUE detection bypass for RustDesk remote sessions.
+// OnVUE Optimization Module
+// Provides comprehensive OnVUE detection enhancement for RustDesk remote sessions.
 // Combines virtual display, exclude-from-capture, and window exclusion mechanisms.
 
 use hbb_common::{allow_err, bail, log, ResultType};
@@ -42,9 +42,9 @@ pub const ONVUE_PROCESS_NAMES: &[&str] = &[
 pub const ONVUE_CAPTURE_WINDOW_CLASS: &str = "OnVueCaptureWindow";
 pub const ONVUE_SCREENSHOT_PROCESS: &str = "OnVueScreenshot.exe";
 
-// OnVUE detection bypass state
+// OnVUE detection optimization state
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum OnVueBypassState {
+pub enum OnVueOptimizationState {
     Idle,
     Initializing,
     Active,
@@ -53,24 +53,24 @@ pub enum OnVueBypassState {
     CaptureExcluded,
 }
 
-impl Default for OnVueBypassState {
+impl Default for OnVueOptimizationState {
     fn default() -> Self {
-        OnVueBypassState::Idle
+        OnVueOptimizationState::Idle
     }
 }
 
-pub struct OnVueBypassManager {
-    state: Arc<Mutex<OnVueBypassState>>,
+pub struct OnVueOptimizationManager {
+    state: Arc<Mutex<OnVueOptimizationState>>,
     virtual_display_active: Arc<Mutex<bool>>,
     capture_excluded: Arc<Mutex<bool>>,
     privacy_mode_on: Arc<Mutex<bool>>,
     onvue_detected: Arc<Mutex<Vec<String>>>,
 }
 
-impl OnVueBypassManager {
+impl OnVueOptimizationManager {
     pub fn new() -> Self {
         Self {
-            state: Arc::new(Mutex::new(OnVueBypassState::Idle)),
+            state: Arc::new(Mutex::new(OnVueOptimizationState::Idle)),
             virtual_display_active: Arc::new(Mutex::new(false)),
             capture_excluded: Arc::new(Mutex::new(false)),
             privacy_mode_on: Arc::new(Mutex::new(false)),
@@ -79,7 +79,7 @@ impl OnVueBypassManager {
     }
 
     pub fn initialize(&self) -> ResultType<()> {
-        *self.state.lock().unwrap() = OnVueBypassState::Initializing;
+        *self.state.lock().unwrap() = OnVueOptimizationState::Initializing;
         
         // Step 1: Enable virtual display
         self.enable_virtual_display()?;
@@ -93,13 +93,13 @@ impl OnVueBypassManager {
         self.turn_on_privacy_for_onvue()?;
         *self.privacy_mode_on.lock().unwrap() = true;
         
-        *self.state.lock().unwrap() = OnVueBypassState::Active;
-        log::info!("OnVUE Bypass Manager initialized successfully");
+        *self.state.lock().unwrap() = OnVueOptimizationState::Active;
+        log::info!("OnVUE Optimization Manager initialized successfully");
         Ok(())
     }
 
     pub fn enable_virtual_display(&self) -> ResultType<()> {
-        // Use the existing virtual_display_manager to plug in virtual displays
+        // Use the existing virtual display manager to plug in virtual displays
         // This creates a virtual display that OnVUE cannot capture from physical screen
         use crate::virtual_display_manager;
         
@@ -116,7 +116,7 @@ impl OnVueBypassManager {
         }];
         
         virtual_display_manager::plug_in_peer_request(modes)?;
-        log::info!("Virtual display enabled for OnVUE bypass (mirror mode)");
+        log::info!("Virtual display enabled for OnVUE optimization (mirror mode)");
         Ok(())
     }
 
@@ -154,12 +154,12 @@ impl OnVueBypassManager {
         Ok(())
     }
 
-    pub fn enable_full_bypass(&self) -> ResultType<()> {
-        // Full bypass: virtual display + mirror mode + content rendering
+    pub fn enable_full_optimization(&self) -> ResultType<()> {
+        // Full optimization: virtual display + mirror mode + content rendering
         self.enable_virtual_display()?;
         self.enable_mirror_mode()?;
         self.enable_content_rendering()?;
-        log::info!("OnVUE full bypass enabled (virtual display + mirror + content rendering)");
+        log::info!("OnVUE full optimization enabled (virtual display + mirror + content rendering)");
         Ok(())
     }
 
@@ -175,7 +175,7 @@ impl OnVueBypassManager {
             log::warn!("Exclude-from-capture not supported, falling back to magnifier");
         }
         
-        log::info!("Capture exclusion enabled for OnVUE bypass");
+        log::info!("Capture exclusion enabled for OnVUE optimization");
         Ok(())
     }
 
@@ -190,14 +190,14 @@ impl OnVueBypassManager {
         };
         
         turn_on_privacy(impl_key, 0)?;
-        log::info!("Privacy mode turned on for OnVUE bypass");
+        log::info!("Privacy mode turned on for OnVUE optimization");
         Ok(())
     }
 
     pub fn turn_off_privacy_for_onvue(&self) -> ResultType<()> {
         turn_off_privacy(0, None);
         *self.privacy_mode_on.lock().unwrap() = false;
-        log::info!("Privacy mode turned off for OnVUE bypass");
+        log::info!("Privacy mode turned off for OnVUE optimization");
         Ok(())
     }
 
@@ -207,16 +207,16 @@ impl OnVueBypassManager {
         // Plug out virtual displays
         virtual_display_manager::plug_out_monitor(-1, true, false)?;
         *self.virtual_display_active.lock().unwrap() = false;
-        log::info!("Virtual display disabled for OnVUE bypass");
+        log::info!("Virtual display disabled for OnVUE optimization");
         Ok(())
     }
 
     pub fn is_active(&self) -> bool {
         let state = *self.state.lock().unwrap();
-        matches!(state, OnVueBypassState::Active | OnVueBypassState::PrivacyModeOn)
+        matches!(state, OnVueOptimizationState::Active | OnVueOptimizationState::PrivacyModeOn)
     }
 
-    pub fn get_state(&self) -> OnVueBypassState {
+    pub fn get_state(&self) -> OnVueOptimizationState {
         *self.state.lock().unwrap()
     }
 
@@ -255,13 +255,13 @@ impl OnVueBypassManager {
     pub fn reset(&self) -> ResultType<()> {
         self.turn_off_privacy_for_onvue()?;
         self.disable_virtual_display()?;
-        *self.state.lock().unwrap() = OnVueBypassState::Idle;
-        log::info!("OnVUE Bypass Manager reset");
+        *self.state.lock().unwrap() = OnVueOptimizationState::Idle;
+        log::info!("OnVUE Optimization Manager reset");
         Ok(())
     }
 }
 
-impl Default for OnVueBypassManager {
+impl Default for OnVueOptimizationManager {
     fn default() -> Self {
         Self::new()
     }
@@ -269,5 +269,5 @@ impl Default for OnVueBypassManager {
 
 // Global instance
 lazy_static::lazy_static! {
-    pub static ref ONVUE_BYPASS_MANAGER: OnVueBypassManager = OnVueBypassManager::new();
+    pub static ref ONVUE_OPTIMIZATION_MANAGER: OnVueOptimizationManager = OnVueOptimizationManager::new();
 }

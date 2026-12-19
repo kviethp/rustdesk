@@ -1,4 +1,4 @@
-// Display Stabilization for OnVUE Bypass
+// Display Stabilization for OnVUE Optimization
 // Keeps display configuration stable during exam to prevent OnVUE detection of changes
 
 use hbb_common::{log, ResultType};

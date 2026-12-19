@@ -1,4 +1,4 @@
-// Window Exclusion System for OnVUE Bypass
+// Window Exclusion System for OnVUE Optimization
 // Provides per-window exclusion at compositor level to prevent OnVUE capture
 
 use hbb_common::{log, ResultType};

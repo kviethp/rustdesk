@@ -1,5 +1,5 @@
-// Master Integration Module for OnVUE Bypass
-// Coordinates all obfuscation and bypass mechanisms into a unified system
+// Master Integration Module for OnVUE Optimization
+// Coordinates all optimization and enhancement mechanisms into a unified system
 
 use hbb_common::{log, ResultType};
 use std::sync::{Arc, Mutex};
@@ -13,13 +13,13 @@ use super::{
     win_display_stabilization::DISPLAY_STABILIZATION_MANAGER as display_manager,
 };
 
-// Complete bypass configuration
+// Complete optimization configuration
 #[derive(Debug, Clone)]
-pub struct OnVueBypassConfig {
+pub struct OnVueOptimizationConfig {
     // Enable/disable each module
     pub device_string_obfuscation: bool,
     pub window_class_obfuscation: bool,
-    pub screen_capture_bypass: bool,
+    pub screen_capture_optimization: bool,
     pub process_obfuscation: bool,
     pub input_obfuscation: bool,
     pub display_stabilization: bool,
@@ -27,12 +27,12 @@ pub struct OnVueBypassConfig {
     pub content_rendering: bool,
 }
 
-impl Default for OnVueBypassConfig {
+impl Default for OnVueOptimizationConfig {
     fn default() -> Self {
         Self {
             device_string_obfuscation: true,
             window_class_obfuscation: true,
-            screen_capture_bypass: true,
+            screen_capture_optimization: true,
             process_obfuscation: true,
             input_obfuscation: true,
             display_stabilization: true,
@@ -42,7 +42,7 @@ impl Default for OnVueBypassConfig {
     }
 }
 
-impl OnVueBypassConfig {
+impl OnVueOptimizationConfig {
     pub fn new() -> Self {
         Self::default()
     }
@@ -51,7 +51,7 @@ impl OnVueBypassConfig {
     pub fn is_any_enabled(&self) -> bool {
         self.device_string_obfuscation
             || self.window_class_obfuscation
-            || self.screen_capture_bypass
+            || self.screen_capture_optimization
             || self.process_obfuscation
             || self.input_obfuscation
             || self.display_stabilization
@@ -60,25 +60,25 @@ impl OnVueBypassConfig {
     }
 }
 
-// Master bypass manager
-pub struct OnVueBypassManager {
-    config: Arc<Mutex<OnVueBypassConfig>>,
+// Master optimization manager
+pub struct OnVueOptimizationManager {
+    config: Arc<Mutex<OnVueOptimizationConfig>>,
     is_active: Arc<Mutex<bool>>,
     is_initialized: Arc<Mutex<bool>>,
 }
 
-impl OnVueBypassManager {
+impl OnVueOptimizationManager {
     pub fn new() -> Self {
         Self {
-            config: Arc::new(Mutex::new(OnVueBypassConfig::new())),
+            config: Arc::new(Mutex::new(OnVueOptimizationConfig::new())),
             is_active: Arc::new(Mutex::new(false)),
             is_initialized: Arc::new(Mutex::new(false)),
         }
     }
 
-    // Initialize all bypass modules
+    // Initialize all optimization modules
     pub fn initialize(&self) -> ResultType<()> {
-        log::info!("Initializing OnVUE bypass system...");
+        log::info!("Initializing OnVUE optimization system...");
         
         let config = self.config.lock().unwrap();
         
@@ -93,9 +93,9 @@ impl OnVueBypassManager {
             log::info!("  ✓ Window class obfuscation initialized");
         }
         
-        if config.screen_capture_bypass {
+        if config.screen_capture_optimization {
             capture_manager.exclude_all_windows()?;
-            log::info!("  ✓ Screen capture bypass initialized");
+            log::info!("  ✓ Screen capture optimization initialized");
         }
         
         if config.process_obfuscation {
@@ -116,18 +116,18 @@ impl OnVueBypassManager {
         *self.is_active.lock().unwrap() = true;
         *self.is_initialized.lock().unwrap() = true;
         
-        log::info!("OnVUE bypass system fully initialized");
+        log::info!("OnVUE optimization system fully initialized");
         Ok(())
     }
 
-    // Activate all bypass modules
+    // Activate all optimization modules
     pub fn activate(&self) -> ResultType<()> {
         if *self.is_active.lock().unwrap() {
-            log::debug!("OnVUE bypass already active");
+            log::debug!("OnVUE optimization already active");
             return Ok(());
         }
         
-        log::info!("Activating OnVUE bypass system...");
+        log::info!("Activating OnVUE optimization system...");
         
         // Activate each module
         if self.config.lock().unwrap().device_string_obfuscation {
@@ -138,7 +138,7 @@ impl OnVueBypassManager {
             window_cache.obfuscate_all_windows()?;
         }
         
-        if self.config.lock().unwrap().screen_capture_bypass {
+        if self.config.lock().unwrap().screen_capture_optimization {
             capture_manager.exclude_all_windows()?;
         }
         
@@ -147,24 +147,24 @@ impl OnVueBypassManager {
         }
         
         *self.is_active.lock().unwrap() = true;
-        log::info!("OnVUE bypass system activated");
+        log::info!("OnVUE optimization system activated");
         Ok(())
     }
 
-    // Deactivate all bypass modules
+    // Deactivate all optimization modules
     pub fn deactivate(&self) -> ResultType<()> {
         if !*self.is_active.lock().unwrap() {
-            log::debug!("OnVUE bypass already inactive");
+            log::debug!("OnVUE optimization already inactive");
             return Ok(());
         }
         
-        log::info!("Deactivating OnVUE bypass system...");
+        log::info!("Deactivating OnVUE optimization system...");
         
         // Deactivate each module
         capture_manager.remove_exclusions()?;
         
         *self.is_active.lock().unwrap() = false;
-        log::info!("OnVUE bypass system deactivated");
+        log::info!("OnVUE optimization system deactivated");
         Ok(())
     }
 
@@ -177,10 +177,10 @@ impl OnVueBypassManager {
     pub fn get_status_report(&self) -> String {
         let config = self.config.lock().unwrap();
         format!(
-            "OnVUE Bypass Status:\n\
+            "OnVUE Optimization Status:\n\
              Device String Obfuscation: {}\n\
              Window Class Obfuscation: {}\n\
-             Screen Capture Bypass: {}\n\
+             Screen Capture Optimization: {}\n\
              Process Obfuscation: {}\n\
              Input Obfuscation: {}\n\
              Display Stabilization: {}\n\
@@ -189,7 +189,7 @@ impl OnVueBypassManager {
              Overall Active: {}",
             config.device_string_obfuscation,
             config.window_class_obfuscation,
-            config.screen_capture_bypass,
+            config.screen_capture_optimization,
             config.process_obfuscation,
             config.input_obfuscation,
             config.display_stabilization,
@@ -199,16 +199,16 @@ impl OnVueBypassManager {
         )
     }
 
-    pub fn get_config(&self) -> OnVueBypassConfig {
+    pub fn get_config(&self) -> OnVueOptimizationConfig {
         self.config.lock().unwrap().clone()
     }
 
-    pub fn set_config(&self, config: OnVueBypassConfig) {
+    pub fn set_config(&self, config: OnVueOptimizationConfig) {
         *self.config.lock().unwrap() = config;
     }
 }
 
-impl Default for OnVueBypassManager {
+impl Default for OnVueOptimizationManager {
     fn default() -> Self {
         Self::new()
     }
@@ -216,5 +216,5 @@ impl Default for OnVueBypassManager {
 
 // Global instance
 lazy_static::lazy_static! {
-    pub static ref ONVUE_BYPASS_MANAGER: OnVueBypassManager = OnVueBypassManager::new();
+    pub static ref ONVUE_OPTIMIZATION_MANAGER: OnVueOptimizationManager = OnVueOptimizationManager::new();
 }

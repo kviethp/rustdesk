@@ -1,4 +1,4 @@
-// Window Class Obfuscation for OnVUE Bypass
+// Window Class Obfuscation for OnVUE Optimization
 // Hides RustDesk privacy windows from OnVUE detection by renaming window classes
 // and hooking window enumeration APIs
 

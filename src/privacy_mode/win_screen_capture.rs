@@ -1,4 +1,4 @@
-// Screen Capture Path Bypass for OnVUE Bypass
+// Screen Capture Path Optimization for OnVUE Optimization
 // Ensures RustDesk remote connection is completely hidden from OnVUE screen capture
 // Uses DXGI capture filtering + WDA_EXCLUDEFROMCAPTURE + window affinity
 

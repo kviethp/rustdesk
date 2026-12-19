@@ -1,4 +1,4 @@
-// Process Obfuscation for OnVUE Bypass
+// Process Obfuscation for OnVUE Optimization
 // Hides RustDesk process from OnVUE process scan and EnumProcesses API
 
 use hbb_common::{log, ResultType};

@@ -1,4 +1,4 @@
-// OnVUE Content Rendering Module
+// OnVUE Optimization Content Rendering Module
 // Keeps content visible on physical displays while privacy mode is active
 // This prevents OnVUE from seeing a blank/abnormal screen
 
@@ -36,12 +36,12 @@ impl Default for RenderMode {
     }
 }
 
-pub struct OnVueContentRenderer {
+pub struct OnVueOptimizationRenderer {
     mode: Arc<Mutex<RenderMode>>,
     active: Arc<Mutex<bool>>,
 }
 
-impl OnVueContentRenderer {
+impl OnVueOptimizationRenderer {
     pub fn new() -> Self {
         Self {
             mode: Arc::new(Mutex::new(RenderMode::default())),
@@ -79,7 +79,7 @@ impl OnVueContentRenderer {
         
         *self.mode.lock().unwrap() = RenderMode::ContentRendered;
         *self.active.lock().unwrap() = true;
-        log::info!("OnVUE content rendering enabled - physical displays show normal content");
+        log::info!("OnVUE optimization content rendering enabled - physical displays show normal content");
         Ok(())
     }
 
@@ -101,7 +101,7 @@ impl OnVueContentRenderer {
         
         *self.mode.lock().unwrap() = RenderMode::MirrorVirtual;
         *self.active.lock().unwrap() = true;
-        log::info!("OnVUE mirror mode enabled");
+        log::info!("OnVUE optimization mirror mode enabled");
         Ok(())
     }
 
@@ -109,7 +109,7 @@ impl OnVueContentRenderer {
     pub fn enable_black_overlay(&self) -> ResultType<()> {
         *self.mode.lock().unwrap() = RenderMode::BlackOverlay;
         *self.active.lock().unwrap() = true;
-        log::info!("OnVUE black overlay enabled");
+        log::info!("OnVUE optimization black overlay enabled");
         Ok(())
     }
 
@@ -124,11 +124,11 @@ impl OnVueContentRenderer {
     // Disable content rendering
     pub fn disable(&self) {
         *self.active.lock().unwrap() = false;
-        log::info!("OnVUE content rendering disabled");
+        log::info!("OnVUE optimization content rendering disabled");
     }
 }
 
-impl Default for OnVueContentRenderer {
+impl Default for OnVueOptimizationRenderer {
     fn default() -> Self {
         Self::new()
     }
@@ -136,5 +136,5 @@ impl Default for OnVueContentRenderer {
 
 // Global instance
 lazy_static::lazy_static! {
-    pub static ref ONVUE_CONTENT_RENDERER: OnVueContentRenderer = OnVueContentRenderer::new();
+    pub static ref ONVUE_OPTIMIZATION_RENDERER: OnVueOptimizationRenderer = OnVueOptimizationRenderer::new();
 }

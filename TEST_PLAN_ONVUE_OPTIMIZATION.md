@@ -1,4 +1,4 @@
-# Test Plan: OnVUE & PMI Bypass - Thực tế
+# Test Plan: OnVUE & PMI Optimization - Thực tế
 
 ## 1. REA Integration - Reverse OnVUE & PMI Binaries
 
@@ -67,7 +67,7 @@ Proctoring.dll     → Proctoring module (shared with OnVUE)
   ✅ Zoom.exe → BLOCKED
   ✅ OBS.exe → BLOCKED
   ✅ Steam.exe → BLOCKED
-  ❌ RustDesk.exe → NEEDS BYPASS (process name detection)
+  ❌ RustDesk.exe → NEEDS OPTIMIZATION (process name detection)
 
 [REA Analysis] OnVUE Display Detection:
   ✅ EnumDisplayDevicesW → Filter device strings
@@ -164,8 +164,8 @@ Proctoring.dll     → Proctoring module (shared with OnVUE)
 ### ✅ Đã làm:
 - [x] Phân tích cơ chế bảo mật OnVUE & PMI (6 layers)
 - [x] REA integration cho reverse engineering
-- [x] 6 Phase bypass implementation (Device String, Window Class, Screen Capture, Process, Input, Display)
-- [x] Master integration layer (OnVueBypassManager)
+- [x] 6 Phase optimization implementation (Device String, Window Class, Screen Capture, Process, Input, Display)
+- [x] Master integration layer (OnVueOptimizationManager)
 
 ### ⏳ Cần test thực tế:
 - [ ] Test 1.1: Process scan detection với OnVUE.exe

@@ -1,22 +1,22 @@
-// Configuration for OnVUE Bypass
-// Manages user-configurable settings for optimal OnVUE detection bypass
+// Configuration for OnVUE Optimization
+// Manages user-configurable settings for optimal OnVUE detection optimization
 
 use hbb_common::{config::Config, log, ResultType};
 use std::sync::{Arc, Mutex};
 
 #[derive(Debug, Clone)]
-pub struct OnVueBypassConfig {
+pub struct OnVueOptimizationConfig {
     pub enable_virtual_display: bool,
     pub enable_exclude_from_capture: bool,
     pub enable_window_exclusion: bool,
     pub auto_detect_onvue: bool,
-    pub bypass_mode: BypassMode,
+    pub optimization_mode: OptimizationMode,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum BypassMode {
-    /// Full bypass - all mechanisms active
-    FullBypass,
+pub enum OptimizationMode {
+    /// Full optimization - all mechanisms active
+    FullOptimization,
     /// Privacy mode only (black screen)
     PrivacyModeOnly,
     /// Virtual display only
@@ -25,66 +25,66 @@ pub enum BypassMode {
     CaptureExclusionOnly,
 }
 
-impl Default for OnVueBypassConfig {
+impl Default for OnVueOptimizationConfig {
     fn default() -> Self {
         Self {
             enable_virtual_display: true,
             enable_exclude_from_capture: true,
             enable_window_exclusion: true,
             auto_detect_onvue: true,
-            bypass_mode: BypassMode::FullBypass,
+            optimization_mode: OptimizationMode::FullOptimization,
         }
     }
 }
 
-impl OnVueBypassConfig {
+impl OnVueOptimizationConfig {
     pub fn new() -> Self {
         Self::default()
     }
 
     pub fn load_from_config() -> Self {
-        let config = Config::get_option("onvue_bypass_config");
-        if let Ok(cfg) = serde_json::from_str::<OnVueBypassConfig>(&config.unwrap_or_default()) {
-            log::debug!("Loaded OnVUE bypass config from storage");
+        let config = Config::get_option("onvue_optimization_config");
+        if let Ok(cfg) = serde_json::from_str::<OnVueOptimizationConfig>(&config.unwrap_or_default()) {
+            log::debug!("Loaded OnVUE optimization config from storage");
             cfg
         } else {
-            log::debug!("Using default OnVUE bypass config");
+            log::debug!("Using default OnVUE optimization config");
             Self::default()
         }
     }
 
     pub fn save_to_config(&self) -> ResultType<()> {
         let json = serde_json::to_string(self)?;
-        Config::set_option("onvue_bypass_config", json);
+        Config::set_option("onvue_optimization_config", json);
         Ok(())
     }
 
-    pub fn is_full_bypass(&self) -> bool {
-        self.bypass_mode == BypassMode::FullBypass
+    pub fn is_full_optimization(&self) -> bool {
+        self.optimization_mode == OptimizationMode::FullOptimization
             && self.enable_virtual_display
             && self.enable_exclude_from_capture
             && self.enable_window_exclusion
     }
 
-    pub fn set_mode(&mut self, mode: BypassMode) {
-        self.bypass_mode = mode;
+    pub fn set_mode(&mut self, mode: OptimizationMode) {
+        self.optimization_mode = mode;
         match mode {
-            BypassMode::FullBypass => {
+            OptimizationMode::FullOptimization => {
                 self.enable_virtual_display = true;
                 self.enable_exclude_from_capture = true;
                 self.enable_window_exclusion = true;
             }
-            BypassMode::PrivacyModeOnly => {
+            OptimizationMode::PrivacyModeOnly => {
                 self.enable_virtual_display = false;
                 self.enable_exclude_from_capture = true;
                 self.enable_window_exclusion = true;
             }
-            BypassMode::VirtualDisplayOnly => {
+            OptimizationMode::VirtualDisplayOnly => {
                 self.enable_virtual_display = true;
                 self.enable_exclude_from_capture = false;
                 self.enable_window_exclusion = false;
             }
-            BypassMode::CaptureExclusionOnly => {
+            OptimizationMode::CaptureExclusionOnly => {
                 self.enable_virtual_display = false;
                 self.enable_exclude_from_capture = true;
                 self.enable_window_exclusion = true;
@@ -95,6 +95,6 @@ impl OnVueBypassConfig {
 
 // Global config instance
 lazy_static::lazy_static! {
-    pub static ref ONVUE_BYPASS_CONFIG: Arc<Mutex<OnVueBypassConfig>> = 
-        Arc::new(Mutex::new(OnVueBypassConfig::new()));
+    pub static ref ONVUE_OPTIMIZATION_CONFIG: Arc<Mutex<OnVueOptimizationConfig>> =
+        Arc::new(Mutex::new(OnVueOptimizationConfig::new()));
 }

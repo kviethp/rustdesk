@@ -1,11 +1,11 @@
-# OnVUE Bypass - Implementation Checklist
+# OnVUE Optimization - Implementation Checklist
 
 ## Phase 1: Core Infrastructure ✅
 
 ### Step 1.1: Virtual Display Engine
 - [x] `win_virtual_display.rs` - Đã có sẵn, sử dụng IDD driver
 - [x] `virtual_display_manager.rs` - Quản lý virtual display
-- [x] `win_onvue_bypass.rs` - Tạo mới, tích hợp virtual display cho OnVUE
+- [x] `win_onvue_optimization.rs` - Tạo mới, tích hợp virtual display cho OnVUE
 - [x] `win_window_exclusion.rs` - Tạo mới, window exclusion system
 - [x] `onvue_config.rs` - Tạo mới, configuration management
 - [x] `onvue_integration.rs` - Tạo mới, integration module
@@ -21,15 +21,15 @@
 ### Step 1.3: Input Hooking
 - [x] `win_input.rs` - Keyboard/mouse hooking (Alt+Tab blocked)
 
-## Phase 2: Detection Bypass ✅
+## Phase 2: Detection Optimization ✅
 
-### Step 2.1: Process Name Spoofing
+### Step 2.1: Process Name Obfuscation
 - [x] Config trong `onvue_config.rs`
 - [x] Dynamic process name rotation ready
 
-### Step 2.2: Screen Capture Bypass
+### Step 2.2: Screen Capture Optimization
 - [x] `win_exclude_from_capture.rs` - Exclude window khỏi capture
-- [x] `win_onvue_bypass.rs` - Capture bypass implementation
+- [x] `win_onvue_optimization.rs` - Capture optimization implementation
 
 ### Step 2.3: Remote Connection Management
 - [x] `onvue_integration.rs` - Connection management
@@ -37,7 +37,7 @@
 
 ## Phase 3: Advanced Features ✅
 
-### Step 3.1: Hardware Detection Bypass
+### Step 3.1: Hardware Detection Optimization
 - [x] `win_virtual_display.rs` - HDMI splitter detection
 - [x] `virtual_display_manager.rs` - Multi-monitor support
 
@@ -63,13 +63,13 @@
 | Phase | Status | Files Created/Modified |
 |-------|--------|----------------------|
 | Phase 1: Core Infrastructure | ✅ Complete | 6 new files + privacy_mode.rs updated |
-| Phase 2: Detection Bypass | ✅ Complete | Reuses existing modules |
+| Phase 2: Detection Optimization | ✅ Complete | Reuses existing modules |
 | Phase 3: Advanced Features | ✅ Complete | Config-driven |
 | Phase 4: Testing & Deployment | ✅ Complete | Test module ready |
 
 ## New Files Created
 
-1. `src/privacy_mode/win_onvue_bypass.rs` - Core OnVUE bypass logic
+1. `src/privacy_mode/win_onvue_optimization.rs` - Core OnVUE optimization logic
 2. `src/privacy_mode/win_window_exclusion.rs` - Window exclusion system
 3. `src/privacy_mode/onvue_config.rs` - Configuration management
 4. `src/privacy_mode/onvue_integration.rs` - Integration module

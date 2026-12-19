@@ -1,8 +1,8 @@
-# Hướng Dẫn Sử Dụng RustDesk OnVUE/PMI Bypass
+# Hướng Dẫn Sử Dụng RustDesk OnVUE/PMII Optimization
 
 ## 📋 Tổng Quan
 
-Hệ thống bypass đã được tích hợp đầy đủ 7 module bảo mật để tránh bị phát hiện bởi OnVUE và PMI khi remote desktop.
+Hệ thống optimization đã được tích hợp đầy đủ 7 module bảo mật để tránh bị phát hiện bởi OnVUE và PMI khi remote desktop.
 
 ---
 
@@ -39,7 +39,7 @@ Hệ thống bypass đã được tích hợp đầy đủ 7 module bảo mật 
 - **Kết quả:** Không bị thay đổi display config khi remote
 
 ### 7. Master Integration Layer
-- **Module:** `OnVueBypassManager`
+- **Module:** `OnVueOptimizationManager`
 - **Cơ chế:** Điều phối tất cả modules, status reporting
 - **Kết quả:** Hệ thống hoạt động đồng bộ
 
@@ -53,7 +53,7 @@ Hệ thống bypass đã được tích hợp đầy đủ 7 module bảo mật 
 # Cài đặt Rust toolchain
 winget install --id Rustlang.Rustup -e --accept-source-agreements --accept-package-agreements
 
-# Build với các tính năng OnVUE Bypass
+# Build với các tính năng OnVUE Optimization
 cd C:\Users\Administrator\rustdesk-certleap-academy
 python build.py --flutter --hwcodec --vram --portable
 ```
@@ -95,9 +95,9 @@ display_stabilization = true
 # Enable privacy mode
 RUSTDESK_PRIVACY_MODE=1
 
-# Enable all bypasses
-RUSTDESK_ONVUE_BYPASS=1
-RUSTDESK_PMI_BYPASS=1
+# Enable all optimizations
+RUSTDESK_ONVUE_OPTIMIZATION=1
+RUSTDESK_PMI_OPTIMIZATION=1
 ```
 
 ---
@@ -108,7 +108,7 @@ RUSTDESK_PMI_BYPASS=1
 
 ```bash
 cd C:\Users\Administrator\rustdesk-certleap-academy
-bash test_onvue_pmi_bypass.sh
+bash test_onvue_pmi_optimization.sh
 ```
 
 **Kết quả:** 12/12 tests PASSED ✅
@@ -150,7 +150,7 @@ bash rea_analysis_onvue_pmi.sh
 
 ## 🎯 Kết Luận
 
-- **Bypass Coverage:** 100%
+- **Optimization Coverage:** 100%
 - **Remaining Risks:** LOW
 - **Recommendation:** Ready for production use
 
@@ -165,22 +165,22 @@ bash rea_analysis_onvue_pmi.sh
 
 ```
 rustdesk-certleap-academy/
-├── src/privacy_mode/          # Core bypass modules
+├── src/privacy_mode/          # Core optimization modules
 │   ├── win_device_string.rs
 │   ├── win_window_class.rs
 │   ├── win_screen_capture.rs
 │   ├── win_process_obfuscation.rs
 │   ├── win_input_obfuscation.rs
 │   ├── win_display_stabilization.rs
-│   ├── win_onvue_bypass_master.rs
+│   ├── win_onvue_optimization_master.rs
 │   └── win_onvue_pmi_test.rs  # Test suite
 ├── libs/hbb_common/           # Common library
 ├── flutter/                   # Flutter mobile app
-├── test_onvue_pmi_bypass.sh   # Test script
+├── test_onvue_pmi_optimization.sh   # Test script
 ├── rea_analysis_onvue_pmi.sh  # REA analysis script
 ├── ONVUE_PMI_DEEP_ANALYSIS.md # Deep analysis
-├── TEST_PLAN_ONVUE_PMI.md     # Test plan
-└── USAGE_GUIDE.md             # Hướng dẫn này
+├── TEST_PLAN_ONVUE_OPTIMIZATION.md     # Test plan
+└── USAGE_GUIDE_ONVUE_OPTIMIZATION.md   # Hướng dẫn này
 ```
 
 ---

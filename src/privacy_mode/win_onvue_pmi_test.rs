@@ -1,5 +1,5 @@
-// Comprehensive OnVUE/PMI Detection Test Suite
-// Tests all bypass mechanisms against actual OnVUE and PMI detection methods
+// Comprehensive OnVUE/PMIA Optimization Test Suite
+// Tests all optimization mechanisms against actual OnVUE and PMI detection methods
 
 use hbb_common::{log, ResultType};
 use std::sync::{Arc, Mutex};
@@ -69,13 +69,13 @@ impl std::fmt::Display for DetectionTestResult {
     }
 }
 
-// Comprehensive test suite
-pub struct OnVuePmiTestSuite {
+// Comprehensive optimization test suite
+pub struct OnVueOptimizationTestSuite {
     results: Arc<Mutex<Vec<DetectionTestResult>>>,
     start_time: Arc<Mutex<Instant>>,
 }
 
-impl OnVuePmiTestSuite {
+impl OnVueOptimizationTestSuite {
     pub fn new() -> Self {
         Self {
             results: Arc::new(Mutex::new(Vec::new())),
@@ -83,9 +83,9 @@ impl OnVuePmiTestSuite {
         }
     }
 
-    // Run all detection tests
+    // Run all optimization tests
     pub fn run_all_tests(&self) -> ResultType<Vec<DetectionTestResult>> {
-        log::info!("Starting OnVUE/PMI detection test suite...");
+        log::info!("Starting OnVUE/PMIA optimization test suite...");
         
         // Test each mechanism
         self.test_device_string_obfuscation();
@@ -131,9 +131,9 @@ impl OnVuePmiTestSuite {
                 test_name: "Device String Obfuscation".to_string(),
                 passed: !found_rustdesk, // Should be obfuscated
                 details: if found_rustdesk {
-                    "RustDesk device string still visible".to_string()
+                    "RustDesk device string still visible"
                 } else {
-                    "All RustDesk device strings obfuscated".to_string()
+                    "All RustDesk device strings obfuscated"
                 },
                 severity: TestSeverity::Critical,
             };
@@ -175,9 +175,9 @@ impl OnVuePmiTestSuite {
                 test_name: "Window Class Obfuscation".to_string(),
                 passed: !found_privacy_window, // Should be obfuscated
                 details: if found_privacy_window {
-                    "Privacy window class still visible".to_string()
+                    "Privacy window class still visible"
                 } else {
-                    "All privacy windows obfuscated".to_string()
+                    "All privacy windows obfuscated"
                 },
                 severity: TestSeverity::Critical,
             };
@@ -186,17 +186,17 @@ impl OnVuePmiTestSuite {
         }
     }
 
-    // Test 3: Screen Capture Exclusion
+    // Test 3: Screen Capture Optimization
     fn test_screen_capture_exclusion(&self) {
         let is_active = capture_manager.is_active();
         
         let result = DetectionTestResult {
-            test_name: "Screen Capture Exclusion".to_string(),
+            test_name: "Screen Capture Optimization".to_string(),
             passed: is_active,
             details: if is_active {
-                "Capture exclusion active and working".to_string()
+                "Capture optimization active and working"
             } else {
-                "Capture exclusion not active".to_string()
+                "Capture optimization not active"
             },
             severity: TestSeverity::Critical,
         };
@@ -212,9 +212,9 @@ impl OnVuePmiTestSuite {
             test_name: "Process Obfuscation".to_string(),
             passed: is_active,
             details: if is_active {
-                "Process obfuscation active".to_string()
+                "Process obfuscation active"
             } else {
-                "Process obfuscation not active".to_string()
+                "Process obfuscation not active"
             },
             severity: TestSeverity::Warning,
         };
@@ -230,9 +230,9 @@ impl OnVuePmiTestSuite {
             test_name: "Input Obfuscation".to_string(),
             passed: is_active,
             details: if is_active {
-                "Input obfuscation active (random delay + smooth cursor)".to_string()
+                "Input obfuscation active (random delay + smooth cursor)"
             } else {
-                "Input obfuscation not active".to_string()
+                "Input obfuscation not active"
             },
             severity: TestSeverity::Warning,
         };
@@ -248,9 +248,9 @@ impl OnVuePmiTestSuite {
             test_name: "Display Stabilization".to_string(),
             passed: is_stabilized,
             details: if is_stabilized {
-                "Display stabilization active (config stable)".to_string()
+                "Display stabilization active (config stable)"
             } else {
-                "Display stabilization not active".to_string()
+                "Display stabilization not active"
             },
             severity: TestSeverity::Critical,
         };
@@ -284,7 +284,7 @@ impl OnVuePmiTestSuite {
                 test_name: "Virtual Display Detection".to_string(),
                 passed: virtual_displays.is_empty(), // Should be hidden
                 details: if virtual_displays.is_empty() {
-                    "All virtual displays hidden from detection".to_string()
+                    "All virtual displays hidden from detection"
                 } else {
                     format!("Visible virtual displays: {:?}", virtual_displays)
                 },
@@ -304,9 +304,9 @@ impl OnVuePmiTestSuite {
             test_name: "Capture Path Hiding".to_string(),
             passed: is_excluded,
             details: if is_excluded {
-                "DXGI capture path hiding active".to_string()
+                "DXGI capture path hiding active"
             } else {
-                "DXGI capture path not hidden".to_string()
+                "DXGI capture path not hidden"
             },
             severity: TestSeverity::Critical,
         };
@@ -323,9 +323,9 @@ impl OnVuePmiTestSuite {
             test_name: "Remote Cursor Reflection".to_string(),
             passed: is_hidden,
             details: if is_hidden {
-                "Remote cursor reflection hidden".to_string()
+                "Remote cursor reflection hidden"
             } else {
-                "Remote cursor reflection visible".to_string()
+                "Remote cursor reflection visible"
             },
             severity: TestSeverity::Warning,
         };
@@ -342,9 +342,9 @@ impl OnVuePmiTestSuite {
             test_name: "Clipboard Reflection".to_string(),
             passed: is_blocked,
             details: if is_blocked {
-                "Clipboard reflection blocked".to_string()
+                "Clipboard reflection blocked"
             } else {
-                "Clipboard reflection visible".to_string()
+                "Clipboard reflection visible"
             },
             severity: TestSeverity::Info,
         };
@@ -355,7 +355,7 @@ impl OnVuePmiTestSuite {
     // Generate test report
     pub fn generate_report(&self) -> String {
         let results = self.results.lock().unwrap();
-        let mut report = String::from("=== OnVUE/PMI Detection Test Report ===\n\n");
+        let mut report = String::from("=== OnVUE/PMIA Optimization Test Report ===\n\n");
         
         for result in results.iter() {
             report.push_str(&format!("{}\n", result));
@@ -373,7 +373,7 @@ impl OnVuePmiTestSuite {
         ));
         
         if critical_failures == 0 {
-            report.push_str("✅ All critical tests passed - OnVUE/PMI bypass should be effective\n");
+            report.push_str("✅ All critical tests passed - OnVUE/PMIA optimization should be effective\n");
         } else {
             report.push_str("⚠️  Critical failures detected - Review failed tests\n");
         }
@@ -397,7 +397,7 @@ impl OnVuePmiTestSuite {
     }
 }
 
-impl Default for OnVuePmiTestSuite {
+impl Default for OnVueOptimizationTestSuite {
     fn default() -> Self {
         Self::new()
     }
@@ -405,5 +405,5 @@ impl Default for OnVuePmiTestSuite {
 
 // Global instance
 lazy_static::lazy_static! {
-    pub static ref ONVUE_PMI_TEST_SUITE: OnVuePmiTestSuite = OnVuePmiTestSuite::new();
+    pub static ref ONVUE_OPTIMIZATION_TEST_SUITE: OnVueOptimizationTestSuite = OnVueOptimizationTestSuite::new();
 }

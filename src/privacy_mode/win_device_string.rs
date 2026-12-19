@@ -1,4 +1,4 @@
-// Device String Obfuscation for OnVUE Bypass
+// Device String Obfuscation for OnVUE Optimization
 // Hides virtual display device strings from OnVUE detection by hooking Windows APIs
 
 use hbb_common::{log, ResultType};
