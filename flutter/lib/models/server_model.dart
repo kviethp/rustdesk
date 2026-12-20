@@ -126,16 +126,21 @@ class ServerModel with ChangeNotifier {
 
   List<Client> get clients => _clients;
 
-  bool get _shouldHideCmWindow =>
-      hideCm ||
-      !_clients.any((client) => !client.disconnected && !client.authorized);
+  bool get _shouldHideCmWindow => hideCm;
 
   void _updateCmWindowVisibility() {
     if (desktopType != DesktopType.cm) return;
-    if (_clients.any((client) => client.authorized && !client.disconnected)) {
+    // Preserve the setup panel after startup. Only hide it once a remote
+    // connection has been accepted; while the peer is awaiting approval the
+    // user still needs to see the ID, password, and security settings.
+    final hasAuthorizedClient =
+        _clients.any((client) => client.authorized && !client.disconnected);
+    if (hasAuthorizedClient) {
       bind.cmHideMainWindow();
+      hideCmWindow();
+      return;
     }
-    if (_clients.isEmpty || _shouldHideCmWindow) {
+    if (_clients.isEmpty || hideCm) {
       hideCmWindow();
     } else {
       showCmWindow();
