@@ -272,7 +272,7 @@ async fn turn_on_privacy_async(impl_key: String, conn_id: i32) -> Option<ResultT
     }
 }
 
-fn turn_on_privacy_sync(impl_key: &str, conn_id: i32) -> Option<ResultType<bool>> {
+pub(crate) fn turn_on_privacy_sync(impl_key: &str, conn_id: i32) -> Option<ResultType<bool>> {
     // Check if privacy mode is already on or occupied by another one
     let mut privacy_mode_lock = PRIVACY_MODE.lock().unwrap();
 

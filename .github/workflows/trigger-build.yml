@@ -1,29 +1,25 @@
-name: Trigger Build certleap Bypass
+name: Trigger Build CertLeap Academy
 
+# ponytail: single manual entrypoint. The old version shelled out to
+# benc-uk/workflow-dispatch against flutter-build.yml, which only exposes
+# workflow_call (no workflow_dispatch) -> 404 "workflow not found" on every run,
+# and it hardcoded ref: certleap-academy so any other branch silently built the
+# wrong tree. A direct `uses:` drops the PAT, the ref pin, and a runner minute.
 on:
   workflow_dispatch:
     inputs:
-      build-type:
-        description: 'Build type'
-        required: true
-        default: 'all'
-        type: choice
-        options:
-          - windows-exe
-          - flutter-windows
-          - android
-          - all
+      upload-tag:
+        description: "Release tag the artifacts attach to"
+        type: string
+        default: nightly
+
+permissions:
+  contents: write # flutter-build.yml publishes a prerelease
 
 jobs:
-  trigger-build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger flutter-build workflow
-        uses: benc-uk/workflow-dispatch@v1
-        with:
-          workflow: flutter-build.yml
-          token: ${{ secrets.GITHUB_TOKEN }}
-          ref: certleap-academy
-          inputs: |
-            upload-artifact: true
-            upload-tag: nightly
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.upload-tag }}
