@@ -60,10 +60,3 @@ libsciter.dylib
 flutter/web/
 # libdrmtap is cloned at build time by build.py (not a submodule)
 /third_party/libdrmtap/
-
-# certleap reverse artifacts (contain provider data / local measurements)
-tools/certleap_verify/pal-win.json
-tools/certleap_verify/palsim_out.txt
-tools/certleap_verify/out_console.txt
-tools/certleap_verify/out_selftest.txt
-tools/certleap_verify/out.json
