@@ -975,9 +975,10 @@ def build_flutter_windows(version, features, skip_portable_pack):
     else:
         os.rename('./target/release/rustdesk-portable-packer.exe',
                   './certleap_academy_portable.exe')
-    os.replace('./certleap_academy_portable.exe', f'./certleap-academy-{version}-install.exe')
+    os.replace('./certleap_academy_portable.exe',
+               f'./certleap-academy-{version}-portable.exe')
     print(
-        f'output location: {os.path.abspath(os.curdir)}/certleap-academy-{version}-install.exe')
+        f'output location: {os.path.abspath(os.curdir)}/certleap-academy-{version}-portable.exe')
 
 
 def main():
