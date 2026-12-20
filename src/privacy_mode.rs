@@ -30,34 +30,6 @@ pub mod macos;
 mod win_virtual_display;
 #[cfg(windows)]
 pub use win_virtual_display::restore_reg_connectivity;
-#[cfg(windows)]
-pub mod win_certleap_optimization;
-#[cfg(windows)]
-pub mod win_window_exclusion;
-#[cfg(windows)]
-pub mod certleap_config;
-#[cfg(windows)]
-pub mod certleap_integration;
-#[cfg(windows)]
-pub mod certleap_test;
-#[cfg(windows)]
-pub mod win_certleap_render;
-#[cfg(windows)]
-pub mod win_device_string;
-#[cfg(windows)]
-pub mod win_window_class;
-#[cfg(windows)]
-pub mod win_screen_capture;
-#[cfg(windows)]
-pub mod win_process_obfuscation;
-#[cfg(windows)]
-pub mod win_input_obfuscation;
-#[cfg(windows)]
-pub mod win_display_stabilization;
-#[cfg(windows)]
-pub mod win_certleap_optimization_master;
-#[cfg(windows)]
-pub mod win_certleap_test;
 
 pub const INVALID_PRIVACY_MODE_CONN_ID: i32 = 0;
 pub const OCCUPIED: &'static str = "Privacy occupied by another one.";

@@ -3375,7 +3375,6 @@ pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
 
 fn get_install_service_commands(path: &str, exe: &str) -> ResultType<String> {
     let app_name = crate::get_app_name();
-    let service_name = installer_identity::SERVICE_NAME;
     for value in [path, exe] {
         validate_install_value(value)?;
     }
@@ -3628,7 +3627,6 @@ taskkill /F /IM {app_exe_name}{filter}
 {install_printer_cmd}
 {sleep}
     ",
-        app_name = app_name,
         service_name = installer_identity::SERVICE_NAME,
         app_exe_name = app_exe_name,
         copy_exe = copy_exe_cmd(&src_exe, &exe, &path)?,
@@ -4003,6 +4001,7 @@ sc stop {service_name}
 sc delete {service_name}
 ",
     app_name = crate::get_app_name(),
+    service_name = installer_identity::SERVICE_NAME,
 )
 }
 
