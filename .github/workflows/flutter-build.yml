@@ -108,6 +108,17 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Provide unzip for flutter-action
+        shell: pwsh
+        run: |
+          # subosito/flutter-action extracts the SDK archive with `unzip`, which
+          # windows-2022 runners do not ship; without it the action silently
+          # unpacks nothing and every later flutter call fails.
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip --no-progress -y
+          }
+          unzip -v
+
       - name: Install flutter
         id: flutter
         uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225 # v2.12.0; https://github.com/subosito/flutter-action/issues/277
