@@ -67,9 +67,20 @@ jobs:
   generate-bridge:
     uses: ./.github/workflows/bridge.yml
 
+  # WindowInjection.dll is copied into ./certleap below; without this job the
+  # download-artifact step 404s ("Artifact not found for name:
+  # topmostwindow-artifacts-x64").
+  build-topmostwindow:
+    uses: ./.github/workflows/third-party-topmostwindow.yml
+    with:
+      target: windows-2022
+      configuration: Release
+      platform: x64
+      target_version: Windows10
+
   build-for-windows-flutter:
     name: ${{ matrix.job.target }}
-    needs: [generate-bridge]
+    needs: [generate-bridge, build-topmostwindow]
     runs-on: ${{ matrix.job.os }}
     strategy:
       fail-fast: false

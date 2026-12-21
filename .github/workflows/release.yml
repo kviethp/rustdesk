@@ -122,7 +122,9 @@ jobs:
           # vcpkg refuses package arguments in manifest mode and the repo root has
           # vcpkg.json, so run classic mode from an empty dir with our overlays.
           mkdir -p "$RUNNER_TEMP/vcpkg-classic" && cd "$RUNNER_TEMP/vcpkg-classic"
-          "$VCPKG_ROOT/vcpkg" install opus libvpx aom libyuv --triplet "$TRIPLET" \
+          # cpu-features ships the ndk_compat static lib that build.rs links
+          # (-lndk_compat), so it is not optional here.
+          "$VCPKG_ROOT/vcpkg" install opus libvpx aom libyuv cpu-features --triplet "$TRIPLET" \
             --overlay-ports="$GITHUB_WORKSPACE/res/vcpkg" \
             --overlay-triplets="$GITHUB_WORKSPACE/res/vcpkg-triplets" \
             --x-install-root="$VCPKG_ROOT/installed"
