@@ -118,7 +118,13 @@ jobs:
             arm64-v8a) TRIPLET=arm64-android ;;
             armeabi-v7a) TRIPLET=arm-neon-android ;;
           esac
+          # vcpkg refuses package arguments in manifest mode and the repo root has
+          # vcpkg.json (which for android would drag in ffmpeg/libvpx, ~30min, unused).
+          # Run classic mode from an empty dir with our overlay ports/triplets.
+          mkdir -p "$RUNNER_TEMP/vcpkg-classic" && cd "$RUNNER_TEMP/vcpkg-classic"
           "$VCPKG_ROOT/vcpkg" install opus --triplet "$TRIPLET" \
+            --overlay-ports="$GITHUB_WORKSPACE/res/vcpkg" \
+            --overlay-triplets="$GITHUB_WORKSPACE/res/vcpkg-triplets" \
             --x-install-root="$VCPKG_ROOT/installed"
           # magnum-opus build.rs asks for <arch>-android; arm-neon-android is the real one
           if [ "$TRIPLET" = arm-neon-android ]; then
