@@ -106,10 +106,11 @@ jobs:
           vcpkgDirectory: /opt/artifacts/vcpkg
           vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
 
-      # hwcodec is off for android, so the only manifest dep still needed is opus
-      # (magnum-opus panics without VCPKG_ROOT). Full build_android_deps.sh pulls
-      # ffmpeg/libvpx for ~30min and nothing links them.
-      - name: Install vcpkg opus
+      # hwcodec is off for android, but libs/scrap/build.rs still runs
+      # gen_vcpkg_package for libvpx/aom/libyuv (bindgen needs their headers) and
+      # magnum-opus needs opus. Full build_android_deps.sh pulls ffmpeg too for
+      # ~30min and nothing links it, so install just those four.
+      - name: Install vcpkg deps
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
           ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
@@ -119,14 +120,13 @@ jobs:
             armeabi-v7a) TRIPLET=arm-neon-android ;;
           esac
           # vcpkg refuses package arguments in manifest mode and the repo root has
-          # vcpkg.json (which for android would drag in ffmpeg/libvpx, ~30min, unused).
-          # Run classic mode from an empty dir with our overlay ports/triplets.
+          # vcpkg.json, so run classic mode from an empty dir with our overlays.
           mkdir -p "$RUNNER_TEMP/vcpkg-classic" && cd "$RUNNER_TEMP/vcpkg-classic"
-          "$VCPKG_ROOT/vcpkg" install opus --triplet "$TRIPLET" \
+          "$VCPKG_ROOT/vcpkg" install opus libvpx aom libyuv --triplet "$TRIPLET" \
             --overlay-ports="$GITHUB_WORKSPACE/res/vcpkg" \
             --overlay-triplets="$GITHUB_WORKSPACE/res/vcpkg-triplets" \
             --x-install-root="$VCPKG_ROOT/installed"
-          # magnum-opus build.rs asks for <arch>-android; arm-neon-android is the real one
+          # build.rs asks for <arch>-android; arm-neon-android/arm64-android are the real ones
           if [ "$TRIPLET" = arm-neon-android ]; then
             ln -sfn "$VCPKG_ROOT/installed/arm-neon-android" "$VCPKG_ROOT/installed/arm-android"
           fi
