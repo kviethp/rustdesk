@@ -106,8 +106,9 @@ jobs:
           ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
         run: |
           cargo install cargo-ndk --version ${{ env.CARGO_NDK_VERSION }} --locked
+          # hwcodec needs NDK media headers; host stdint.h breaks it. Drop for android.
           cargo ndk --platform 21 --target ${{ matrix.target }} build --locked --release \
-            --features flutter,hwcodec
+            --features flutter
           mkdir -p ./flutter/android/app/src/main/jniLibs/${{ matrix.abi }}
           cp ./target/${{ matrix.target }}/release/libcertleap_core.so \
              ./flutter/android/app/src/main/jniLibs/${{ matrix.abi }}/libcertleap_core.so
