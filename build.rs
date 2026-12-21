@@ -95,6 +95,7 @@ fn install_android_deps() {
 fn main() {
     hbb_common::gen_version();
     install_android_deps();
+    #[cfg(windows)]
     build_manifest();
     #[cfg(windows)]
     build_windows();
