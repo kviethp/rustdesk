@@ -51,7 +51,7 @@ pub enum GrabState {
 pub type NotifyMessageBox = fn(String, String, String, String) -> dyn Future<Output = ()>;
 
 // the executable name of the portable version
-pub const PORTABLE_APPNAME_RUNTIME_ENV_KEY: &str = "RUSTDESK_APPNAME";
+pub const PORTABLE_APPNAME_RUNTIME_ENV_KEY: &str = "CERTLEAP_APPNAME";
 
 pub const PLATFORM_WINDOWS: &str = "Windows";
 pub const PLATFORM_LINUX: &str = "Linux";
@@ -1061,12 +1061,7 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 
 #[inline]
 pub fn get_app_name() -> String {
-    let name = hbb_common::config::APP_NAME.read().unwrap().clone();
-    if name == "RustDesk" {
-        "CertLeap Academy".to_owned()
-    } else {
-        name
-    }
+    hbb_common::config::APP_NAME.read().unwrap().clone()
 }
 
 #[inline]
@@ -1076,12 +1071,7 @@ pub fn is_rustdesk() -> bool {
 
 #[inline]
 pub fn get_uri_prefix() -> String {
-    let app_name = get_app_name();
-    if app_name == "CertLeap Academy" {
-        "certleap://".to_owned()
-    } else {
-        format!("{}://", app_name.to_lowercase())
-    }
+    "certleap://".to_owned() // matches installer_identity::URI_SCHEME (windows) / Info.plist
 }
 
 #[cfg(target_os = "macos")]

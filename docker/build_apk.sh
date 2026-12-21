@@ -22,13 +22,13 @@ fi
 echo "Installing Android vcpkg dependencies..."
 ./flutter/build_android_deps.sh arm64-v8a
 
-echo "Building librustdesk.so for arm64..."
+echo "Building certleap_core.so for arm64..."
 cargo ndk --platform 21 --target aarch64-linux-android build --release --features flutter,hwcodec
 
 echo "Copying native libraries..."
 mkdir -p ./flutter/android/app/src/main/jniLibs/arm64-v8a
 cp ${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so ./flutter/android/app/src/main/jniLibs/arm64-v8a/
-cp ./target/aarch64-linux-android/release/liblibrustdesk.so ./flutter/android/app/src/main/jniLibs/arm64-v8a/librustdesk.so
+cp ./target/aarch64-linux-android/release/libcertleap_core.so ./flutter/android/app/src/main/jniLibs/arm64-v8a/certleap_core.so
 
 echo "Building Flutter APK..."
 cd flutter

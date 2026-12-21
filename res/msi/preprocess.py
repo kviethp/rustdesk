@@ -48,7 +48,7 @@ def make_parser():
         "-d",
         "--dist-dir",
         type=str,
-        default="../../rustdesk",
+        default="../../certleap-academy",
         help="The dist directory to install.",
     )
     parser.add_argument(
@@ -81,7 +81,7 @@ def make_parser():
         help='Connection type, e.g. "incoming", "outgoing". Default is empty, means incoming-outgoing',
     )
     parser.add_argument(
-        "--app-name", type=str, default="RustDesk", help="The app display name."
+        "--app-name", type=str, default="CertLeap-Academy", help="The app display name."
     )
     parser.add_argument(
         "--app-exe-name", type=str, default="", help="Executable base name without .exe; defaults to app name."

@@ -1,6 +1,16 @@
 pub(super) const APP_EXE_STEM: &str = "certleap_academy";
 pub(super) const SERVICE_NAME: &str = "certleap";
 pub(super) const URI_SCHEME: &str = "certleap";
+pub(super) const DISPLAY_NAME: &str = "CertLeap-Academy";
+
+pub(super) fn app_name() -> String {
+    let name = hbb_common::config::APP_NAME.read().unwrap().clone();
+    if name == "CertLeap Academy" {
+        DISPLAY_NAME.to_owned()
+    } else {
+        name
+    }
+}
 
 pub(super) fn app_exe_name() -> String {
     format!("{APP_EXE_STEM}.exe")

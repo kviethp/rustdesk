@@ -1306,8 +1306,8 @@ pub fn portable_service_logon_helper_paths() -> Option<(PathBuf, PathBuf)> {
         .home_dir()
         .join("AppData")
         .join("Local")
-        .join("rustdesk-sciter");
-    let dst = dir.join("rustdesk.exe");
+        .join("certleap-academy");
+    let dst = dir.join("certleap_academy.exe");
     Some((dir, dst))
 }
 
@@ -1365,7 +1365,7 @@ fn get_subkey(name: &str, wow: bool) -> String {
 }
 
 fn get_valid_subkey() -> String {
-    let app_name = crate::get_app_name();
+    let app_name = installer_identity::app_name();
     let subkey = format!("{HKLM_PREFIX}Software\\{app_name}\\InstallState\\{app_name}");
     if !get_reg_of(&subkey, "InstallLocation").is_empty() {
         return subkey;
@@ -1435,7 +1435,7 @@ pub fn get_install_info() -> (String, String, String, String) {
 }
 
 fn get_default_install_info() -> (String, String, String, String) {
-    get_install_info_with_subkey(get_subkey(&crate::get_app_name(), false))
+    get_install_info_with_subkey(get_subkey(&installer_identity::app_name(), false))
 }
 
 fn get_default_install_path() -> String {
@@ -1452,7 +1452,7 @@ fn get_default_install_path() -> String {
             pf = tmp;
         }
     }
-    format!("{}\\{}", pf, crate::get_app_name())
+    format!("{}\\{}", pf, installer_identity::app_name())
 }
 
 pub fn check_update_broker_process() -> ResultType<()> {
@@ -1501,6 +1501,7 @@ pub fn check_update_broker_process() -> ResultType<()> {
 }
 
 fn get_install_info_with_subkey(subkey: String) -> (String, String, String, String) {
+    let app_name = installer_identity::app_name();
     let mut path = get_reg_of(&subkey, "InstallLocation");
     if path.is_empty() {
         path = get_default_install_path();
@@ -1508,7 +1509,7 @@ fn get_install_info_with_subkey(subkey: String) -> (String, String, String, Stri
     path = path.trim_end_matches('\\').to_owned();
     let start_menu = format!(
         "%ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs\\{}",
-        crate::get_app_name()
+        app_name
     );
     let exe = installer_identity::installed_executable_path(&path);
     (subkey, path, start_menu, exe)
@@ -1683,7 +1684,7 @@ pub fn install_me(options: &str, path: String, silent: bool, debug: bool) -> Res
     }
     // The elevated runner expands this to `%~f0.dir`, beside its protected copy.
     // Do not stage privileged shortcut artifacts in the user-writable `%TEMP%`.
-    let tmp_path = "%RUSTDESK_OUTPUT_DIR%".to_owned();
+    let tmp_path = "%CERTLEAP_OUTPUT_DIR%".to_owned();
     let mk_shortcut_commands = embedded_shortcut_commands(
         shortcut_bytes(&exe, None, shortcut_icon_location.as_deref())?,
         &format!("{app_name}.lnk"),
@@ -2019,8 +2020,8 @@ fn get_public_base_dir() -> PathBuf {
 #[inline]
 pub fn get_custom_client_staging_dir() -> PathBuf {
     get_public_base_dir()
-        .join("RustDesk")
-        .join("RustDeskCustomClientStaging")
+        .join("CertLeap Academy")
+        .join("CertLeapCustomClientStaging")
 }
 
 /// Removes the custom client staging directory.
@@ -3219,7 +3220,7 @@ pub fn get_unicode_from_vk(vk: u32) -> Option<u16> {
         let current_window_thread_id = GetWindowThreadProcessId(GetForegroundWindow(), null_mut());
         let layout = GetKeyboardLayout(current_window_thread_id);
 
-        // refs: https://github.com/rustdesk-org/rdev/blob/25a99ce71ab42843ad253dd51e6a35e83e87a8a4/src/windows/keyboard.rs#L115
+        // refs: https://github.com/certleap-academy-org/rdev/blob/25a99ce71ab42843ad253dd51e6a35e83e87a8a4/src/windows/keyboard.rs#L115
         let press_state = 129;
         let mut state: [BYTE; 256] = [0; 256];
         let shift_left = rdev::get_modifier(rdev::Key::ShiftLeft);
@@ -3359,7 +3360,7 @@ pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
     taskkill /F /IM {broker_exe}
     taskkill /F /IM {app_exe_name}{filter}
     ",
-        app_name = crate::get_app_name(),
+        app_name = installer_identity::app_name(),
         service_name = installer_identity::SERVICE_NAME,
         app_exe_name = installer_identity::app_exe_name(),
         broker_exe = WIN_TOPMOST_INJECTED_PROCESS_EXE,
@@ -3374,32 +3375,20 @@ pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
 }
 
 fn get_install_service_commands(path: &str, exe: &str) -> ResultType<String> {
-    let app_name = crate::get_app_name();
+    let app_name = installer_identity::app_name();
+    let app_exe_name = installer_identity::app_exe_name();
     for value in [path, exe] {
         validate_install_value(value)?;
     }
     let config_path = Config::file();
-    validate_install_value(
-        config_path
-            .to_str()
-            .ok_or_else(|| anyhow!("Configuration path is not valid Unicode"))?,
-    )?;
+    validate_install_value(config_path.to_str().ok_or_else(|| anyhow!("Configuration path is not valid Unicode"))?)?;
     let shortcut_icon_location = get_custom_icon(path, exe);
     if let Some(icon) = shortcut_icon_location.as_deref() {
         validate_install_value(icon)?;
     }
-    let tray_shortcut_commands =
-        embedded_tray_shortcut_commands(&app_name, exe, shortcut_icon_location.as_deref())?;
+    let tray_shortcut_commands = embedded_tray_shortcut_commands(&app_name, exe, shortcut_icon_location.as_deref())?;
     let filter = format!(" /FI \"PID ne {}\"", get_current_pid());
-    Ok(format!(
-        "
-chcp 65001
-taskkill /F /IM {app_name}.exe{filter}
-{tray_shortcut_commands}
-copy /Y \"%RUSTDESK_OUTPUT_DIR%\\{app_name} Tray.lnk\" \"%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\\"
-{import_config}
-{create_service}
-    ",
+    Ok(format!("\nchcp 65001\ntaskkill /F /IM {app_exe_name}{filter}\n{tray_shortcut_commands}\ncopy /Y \"%CERTLEAP_OUTPUT_DIR%\\{app_name} Tray.lnk\" \"%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\\"\n{import_config}\n{create_service}\n",
         import_config = get_import_config(exe),
         create_service = get_create_service(exe),
     ))
@@ -3709,12 +3698,12 @@ fn normalize_msi_product_code(value: &str) -> Option<String> {
 
 fn build_msi_uninstall_command(product_code: &str) -> String {
     format!(
-        "set \"RUSTDESK_MSI_EXIT_CODE=\"\n\
+        "set \"CERTLEAP_MSI_EXIT_CODE=\"\n\
 MsiExec.exe /X {product_code} /norestart REBOOT=ReallySuppress\n\
-set \"RUSTDESK_MSI_EXIT_CODE=%ERRORLEVEL%\"\n\
-if \"%RUSTDESK_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_REQUIRED}\" echo MSI uninstall succeeded with a reboot recommendation; continuing without reboot.\n\
-if \"%RUSTDESK_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_INITIATED}\" echo MSI uninstall succeeded with a reboot request; continuing without forcing reboot.\n\
-if not \"%RUSTDESK_MSI_EXIT_CODE%\"==\"0\" if not \"%RUSTDESK_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_REQUIRED}\" if not \"%RUSTDESK_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_INITIATED}\" exit /b %RUSTDESK_MSI_EXIT_CODE%\n\
+set \"CERTLEAP_MSI_EXIT_CODE=%ERRORLEVEL%\"\n\
+if \"%CERTLEAP_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_REQUIRED}\" echo MSI uninstall succeeded with a reboot recommendation; continuing without reboot.\n\
+if \"%CERTLEAP_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_INITIATED}\" echo MSI uninstall succeeded with a reboot request; continuing without forcing reboot.\n\
+if not \"%CERTLEAP_MSI_EXIT_CODE%\"==\"0\" if not \"%CERTLEAP_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_REQUIRED}\" if not \"%CERTLEAP_MSI_EXIT_CODE%\"==\"{MSI_EXIT_SUCCESS_REBOOT_INITIATED}\" exit /b %CERTLEAP_MSI_EXIT_CODE%\n\
 ver > nul"
     )
 }
@@ -3815,7 +3804,7 @@ fn is_msi_uninstall_entry_in_view(subkey: &str, wow: bool, app_name: &str) -> Re
 }
 
 fn get_msi_uninstall_subkey(product_code: &str) -> ResultType<String> {
-    let app_name = crate::get_app_name();
+    let app_name = installer_identity::app_name();
     let subkey = get_subkey(product_code, false);
     if is_msi_uninstall_entry_in_view(&subkey, false, &app_name)? {
         return Ok(subkey);
@@ -4006,6 +3995,7 @@ sc delete {service_name}
 }
 
 fn get_create_service(exe: &str) -> String {
+    let app_name = installer_identity::app_name();
     if config::is_outgoing_only() {
         return "".to_string();
     }
@@ -4013,7 +4003,7 @@ fn get_create_service(exe: &str) -> String {
     if stop {
         format!("
 if exist \"%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\{app_name} Tray.lnk\" del /f /q \"%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\{app_name} Tray.lnk\"
-", app_name = crate::get_app_name())
+")
     } else {
         let exe = escape_nested_cmd_ampersands(exe);
         format!("
@@ -4021,7 +4011,7 @@ sc create {service_name} binpath= \"\\\"{exe}\\\" --service\" start= auto Displa
 sc start {service_name}
 ",
     service_name = installer_identity::SERVICE_NAME,
-    app_name = crate::get_app_name())
+        app_name = app_name)
     }
 }
 
@@ -4120,7 +4110,7 @@ pub fn message_box(text: &str) {
         .encode_utf16()
         .chain(std::iter::once(0))
         .collect::<Vec<u16>>();
-    let caption = "RustDesk Output"
+    let caption = "CertLeap Academy"
         .encode_utf16()
         .chain(std::iter::once(0))
         .collect::<Vec<u16>>();

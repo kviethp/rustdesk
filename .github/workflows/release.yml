@@ -27,22 +27,22 @@ env:
   NDK_VERSION: "r26d"
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
-  TAG_NAME: ${{ inputs.tag || github.ref_name }}
 
 jobs:
-  bridge:
-    uses: ./.github/workflows/bridge.yml
-
   windows:
-    needs: [bridge]
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
+    permissions:
+      contents: write
     with:
       upload-artifact: true
       upload-tag: ${{ inputs.tag || github.ref_name }}
 
+  generate-bridge:
+    uses: ./.github/workflows/bridge.yml
+
   android:
-    needs: [bridge]
+    needs: [generate-bridge]
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
@@ -78,7 +78,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libclang-dev llvm-dev \
-            nasm yasm openjdk-17-jdk-headless tree
+            nasm yasm openjdk-17-jdk-headless
 
       - uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225 # v2.12.0
         with:
@@ -100,14 +100,6 @@ jobs:
           ndk-version: ${{ env.NDK_VERSION }}
           add-to-path: true
 
-      - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
-        with:
-          vcpkgDirectory: ${{ github.workspace }}/vcpkg
-          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
-
-      - name: Install vcpkg deps
-        run: ./flutter/build_android_deps.sh ${{ matrix.abi }}
-
       - name: Build rust lib
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
@@ -117,8 +109,8 @@ jobs:
           cargo ndk --platform 21 --target ${{ matrix.target }} build --locked --release \
             --features flutter,hwcodec
           mkdir -p ./flutter/android/app/src/main/jniLibs/${{ matrix.abi }}
-          cp ./target/${{ matrix.target }}/release/liblibrustdesk.so \
-             ./flutter/android/app/src/main/jniLibs/${{ matrix.abi }}/librustdesk.so
+          cp ./target/${{ matrix.target }}/release/libcertleap_core.so \
+             ./flutter/android/app/src/main/jniLibs/${{ matrix.abi }}/libcertleap_core.so
 
       - name: Build apk
         env:

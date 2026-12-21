@@ -1,15 +1,15 @@
 [package]
-name = "rustdesk"
+name = "certleap_academy"
 version = "1.5.0"
-authors = ["rustdesk <info@rustdesk.com>"]
+authors = ["CertLeap Academy <support@certleap.academy>"]
 edition = "2021"
 build= "build.rs"
-description = "RustDesk Remote Desktop"
-default-run = "rustdesk"
+description = "CertLeap Academy remote classroom client"
+default-run = "certleap_academy"
 rust-version = "1.75"
 
 [lib]
-name = "librustdesk"
+name = "certleap_core"
 crate-type = ["cdylib", "staticlib", "rlib"]
 path = "src/lib.rs"
 
