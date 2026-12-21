@@ -64,6 +64,9 @@ jobs:
           files: |
             certleap-academy.sbom.json
 
+  generate-bridge:
+    uses: ./.github/workflows/bridge.yml
+
   build-for-windows-flutter:
     name: ${{ matrix.job.target }}
     needs: [generate-bridge]
