@@ -1330,12 +1330,12 @@ pub fn make_display_changed_msg(
     Some(msg_out)
 }
 
-/// Per-second pipeline diagnostics, off unless `RUSTDESK_QOS_VERBOSE` is set.
+/// Per-second pipeline diagnostics, off unless `CERTLEAP_QOS_VERBOSE` is set.
 /// The default log level is `debug`, so an unconditional line here would land in
 /// every user's log file once a second forever.  Nothing enables it implicitly.
 pub(crate) fn qos_diag_verbose() -> bool {
     static VERBOSE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *VERBOSE.get_or_init(|| std::env::var("RUSTDESK_QOS_VERBOSE").is_ok())
+    *VERBOSE.get_or_init(|| std::env::var("CERTLEAP_QOS_VERBOSE").is_ok())
 }
 
 fn check_qos(

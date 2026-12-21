@@ -1,9 +1,29 @@
 [target.x86_64-pc-windows-msvc]
-rustflags = ["-Ctarget-feature=+crt-static"]
+rustflags = [
+    "-Ctarget-feature=+crt-static",
+    # keep build paths out of the shipped image (local + CI)
+    "--remap-path-prefix=C:/Users/Administrator/rustdesk-certleap-academy=.",
+    '--remap-path-prefix=C:\Users\Administrator\rustdesk-certleap-academy=.',
+    '--remap-path-prefix=D:\a\rustdesk\rustdesk=.',
+    "--remap-path-prefix=/home/runner/work/rustdesk/rustdesk=.",
+]
 [target.i686-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static", "-C", "link-args=/NODEFAULTLIB:MSVCRT"]
+rustflags = [
+    "-C", "target-feature=+crt-static",
+    "-C", "link-args=/NODEFAULTLIB:MSVCRT",
+    "--remap-path-prefix=C:/Users/Administrator/rustdesk-certleap-academy=.",
+    '--remap-path-prefix=C:\Users\Administrator\rustdesk-certleap-academy=.',
+    '--remap-path-prefix=D:\a\rustdesk\rustdesk=.',
+    "--remap-path-prefix=/home/runner/work/rustdesk/rustdesk=.",
+]
 [target.aarch64-pc-windows-msvc]
-rustflags = ["-Ctarget-feature=+crt-static"]
+rustflags = [
+    "-Ctarget-feature=+crt-static",
+    "--remap-path-prefix=C:/Users/Administrator/rustdesk-certleap-academy=.",
+    '--remap-path-prefix=C:\Users\Administrator\rustdesk-certleap-academy=.',
+    '--remap-path-prefix=D:\a\rustdesk\rustdesk=.',
+    "--remap-path-prefix=/home/runner/work/rustdesk/rustdesk=.",
+]
 [target.'cfg(target_os="macos")']
 rustflags = [
     "-C", "link-args=-sectcreate __CGPreLoginApp __cgpreloginapp /dev/null",

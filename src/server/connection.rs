@@ -299,7 +299,7 @@ pub struct Connection {
     tx_input: std_mpsc::Sender<MessageInput>,
     // handle input messages
     video_ack_required: bool,
-    // Diagnostics only, gated by `RUSTDESK_QOS_VERBOSE`: how long the shared
+    // Diagnostics only, gated by `CERTLEAP_QOS_VERBOSE`: how long the shared
     // write path blocked this second.  The video send is inline in the message
     // loop, so a slow write also delays the delay probe and its reply.
     video_send_max_ms: u32,
