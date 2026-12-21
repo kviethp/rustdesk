@@ -24,7 +24,7 @@ env:
   FLUTTER_VERSION: "3.24.5"
   RUST_VERSION: "1.75"
   CARGO_NDK_VERSION: "3.1.2"
-  NDK_VERSION: "r26d"
+  NDK_VERSION: "r28c"
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
 
@@ -43,7 +43,7 @@ jobs:
 
   android:
     needs: [generate-bridge]
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -100,10 +100,38 @@ jobs:
           ndk-version: ${{ env.NDK_VERSION }}
           add-to-path: true
 
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
+        with:
+          vcpkgDirectory: /opt/artifacts/vcpkg
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+
+      # hwcodec is off for android, so the only manifest dep still needed is opus
+      # (magnum-opus panics without VCPKG_ROOT). Full build_android_deps.sh pulls
+      # ffmpeg/libvpx for ~30min and nothing links them.
+      - name: Install vcpkg opus
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+          ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          case ${{ matrix.abi }} in
+            arm64-v8a) TRIPLET=arm64-android ;;
+            armeabi-v7a) TRIPLET=arm-neon-android ;;
+          esac
+          "$VCPKG_ROOT/vcpkg" install opus --triplet "$TRIPLET" \
+            --x-install-root="$VCPKG_ROOT/installed"
+          # magnum-opus build.rs asks for <arch>-android; arm-neon-android is the real one
+          if [ "$TRIPLET" = arm-neon-android ]; then
+            ln -sfn "$VCPKG_ROOT/installed/arm-neon-android" "$VCPKG_ROOT/installed/arm-android"
+          fi
+
       - name: Build rust lib
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
           ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
+          # kcp-sys bindgen translates against the host /usr/include and dies on
+          # bits/libc-header-start.h. Point libclang at the NDK sysroot instead.
+          BINDGEN_EXTRA_CLANG_ARGS: "--sysroot=${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
         run: |
           cargo install cargo-ndk --version ${{ env.CARGO_NDK_VERSION }} --locked
           # hwcodec needs NDK media headers; host stdint.h breaks it. Drop for android.
