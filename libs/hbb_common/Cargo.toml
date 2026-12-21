@@ -80,7 +80,7 @@ machine-uid = { git = "https://github.com/rustdesk-org/machine-uid" }
 protobuf-codegen = { version = "3.7" }
 
 [dev-dependencies]
-clap = "4.5.51"
+clap = "=4.5.20"
 webrtc = "0.13.0" # keep in lockstep with [dependencies] webrtc (rustc 1.75 pin, see above)
 
 

@@ -82,16 +82,16 @@ jobs:
           sed -i -e 's/extended_text: 14.0.0/extended_text: 13.0.0/g' flutter/pubspec.yaml
           pushd flutter && flutter pub get && popd
 
-      - name: Downgrade edition2024 crates for Rust 1.75
+      - name: Verify lockfile is Rust 1.75 compatible
         shell: bash
         run: |
-          # Cargo 1.75 cannot parse edition2024 manifests in Cargo.lock (e.g. clap_lex 1.1.2).
-          # Use Cargo 1.85 strictly to rewrite Cargo.lock with Rust-1.75-compatible versions.
-          rustup toolchain install 1.85.0 --profile minimal --no-self-update
-          cargo +1.85.0 update \
-            -p clap --precise 4.5.20 \
-            -p clap_builder --precise 4.5.20 \
-            -p clap_lex --precise 0.7.4
+          # Cargo 1.75 cannot parse edition2024 manifests (e.g. clap_lex 1.x).
+          # libs/hbb_common pins clap = "=4.5.20", which keeps clap_lex on 0.7.x;
+          # assert that instead of rewriting the lock at build time.
+          if grep -q 'edition = "2024"' Cargo.lock; then
+            echo "Cargo.lock contains edition2024 manifests" >&2
+            exit 1
+          fi
           cargo metadata --format-version 1 > /dev/null
 
       - name: Run flutter rust bridge
